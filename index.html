@@ -90,8 +90,8 @@ body.land #tray{grid-template-columns:repeat(2,52px);left:auto;right:calc(env(sa
 @media(max-width:360px){#joy{width:96px;height:96px;left:10px}#knob{left:24px;top:24px}#acts{right:10px}#dropBtn{width:80px;height:80px}#shakeBtn,#bagBtn{width:52px;height:52px;min-width:52px;font-size:18px}}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 #edge{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:0;transition:opacity .3s}
-#edge.danger{opacity:1;box-shadow:inset 0 0 70px #ff1030;animation:beat .75s infinite}
-#edge.fever{opacity:1;box-shadow:inset 0 0 60px #ff3d81;animation:hue 1.2s linear infinite}
+#edge.danger{opacity:1;box-shadow:inset 0 0 40px #ff103099;animation:beat 1.6s infinite}
+#edge.fever{opacity:1;box-shadow:inset 0 0 30px #ff3d8166}
 #edge.combo{opacity:1;box-shadow:inset 0 0 45px #4df3ff}
 @keyframes beat{50%{opacity:.35}}@keyframes hue{to{filter:hue-rotate(360deg)}}
 #cut{position:fixed;left:0;right:0;top:44%;display:flex;justify-content:center;align-items:center;gap:14px;padding:12px;background:linear-gradient(90deg,transparent,#2a1466ee 25% 75%,transparent);opacity:0;pointer-events:none;z-index:3}
@@ -266,10 +266,10 @@ if(type>4.5){col+=cH*rim*1.5;}else if(type<3.5){col*=.28+d*.95;col+=cC*em;col+=v
 col=mix(col,vec3(.6,.85,1.)*(.55+.6*n3(p*7.)),ice*.7);col+=ice*rim*vec3(.7,.9,1.);if(face>.5&&vO.z>.25){vec2 q=vO.xy;for(int i=0;i<2;i++){vec2 e=q-vec2(i==0?-.27:.27,.1);float ey=e.y/mix(1.,.12,blink);float w=length(vec2(e.x,ey));col=mix(col,vec3(1.),smoothstep(.155,.135,w));float pp=length(vec2(e.x,ey)-look*.055);col=mix(col,vec3(.06,.02,.1),smoothstep(.092,.072,pp)*smoothstep(.155,.13,w));col=mix(col,vec3(1.),smoothstep(.034,.02,length(vec2(e.x,ey)-look*.055-vec2(.03,.035)))*(1.-blink));}
 vec2 m=q-vec2(0.,-.17);float mouth=warn>.5?smoothstep(.1,.08,length(m)):smoothstep(.03,.015,abs(length(m-vec2(0.,.08))-.13))*step(m.y,-.01);col=mix(col,vec3(.14,.03,.08),mouth);
 col=mix(col,vec3(1.,.35,.5),.45*smoothstep(.12,.02,length(vec2(abs(q.x)-.45,q.y+.1))));}
-col+=flash*vec3(.42,.36,.28);col=mix(col,vec3(1.,.1,.15),warn*(.3+.3*sin(uTime*14.)));gl_FragColor=vec4(col,1.);}`;
+col+=flash*vec3(.16,.14,.11);col=mix(col,vec3(1.,.1,.15),warn*(.3+.3*sin(uTime*14.)));gl_FragColor=vec4(col,1.);}`;
 const quadVS=`varying vec2 vU;void main(){vU=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
 const haloFS=`uniform vec3 col;uniform float ray,uTime,power;varying vec2 vU;${NOISE}
-void main(){float d=length(vU);if(d>1.)discard;float R=ray>.5?.34:.66;float e=max(d-R,0.)/(1.-R);float a=pow(1.-e,2.6)*step(R*.93,d)*.62;
+void main(){float d=length(vU);if(d>1.)discard;float R=ray>.5?.34:.66;float e=max(d-R,0.)/(1.-R);float a=pow(1.-e,2.6)*step(R*.93,d)*.36;
 if(ray>.5){float an=atan(vU.y,vU.x);vec3 q=vec3(cos(an)*3.,sin(an)*3.,uTime*.45);float f=fbm(q*1.6+d*2.-uTime*.3);float r=pow(n3(q*3.2),3.);a=pow(1.-e,2.6)*(.1+f*.7)*step(R*.9,d)+r*pow(1.-e,1.5)*.8*step(R,d);a+=.25*pow(max(0.,1.-abs(vU.y)*14.),2.)*(1.-abs(vU.x))*step(R,d);}
 gl_FragColor=vec4(col*a*power,1.);}`;
 const waveFS=`uniform vec3 col;uniform float t;varying vec2 vU;void main(){float d=length(vU);float w=.03+.16*(1.-t);float a=smoothstep(w,0.,abs(d-.82))+.12*smoothstep(.82,.4,d)*step(d,.82)*(1.-t);gl_FragColor=vec4(col*a*(1.-t)*(1.-t)*1.15,1.);}`;
@@ -282,7 +282,7 @@ const pos=new Int16Array(b.slice(o,o+nv*6));o+=nv*6;const idx=new Uint16Array(b.
 const fp=new Float32Array(nv*3);for(let i=0;i<nv*3;i++)fp[i]=pos[i]/10000;
 g.setAttribute('position',new THREE.BufferAttribute(fp,3));g.setAttribute('normal',new THREE.BufferAttribute(nor,3,true));g.setAttribute('tint',new THREE.BufferAttribute(col,4,true));g.setIndex(new THREE.BufferAttribute(idx,1));return g;};
 const MESH=A.m.map(unpack);
-const meshMat=u=>new THREE.ShaderMaterial({uniforms:u,vertexShader:`attribute vec4 tint;varying vec3 vN;varying vec4 vC;void main(){vC=tint;vN=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`uniform float flash,warn,uTime;varying vec3 vN;varying vec4 vC;void main(){vec3 n=normalize(vN);vec3 L=normalize(vec3(-.45,.6,.65));float d=max(dot(n,L),0.),f=max(dot(n,normalize(vec3(.8,-.2,.3))),0.),rim=pow(1.-max(n.z,0.),2.5);vec3 col=vC.rgb*(.34+d*.85)+vC.rgb*vec3(.35,.45,1.)*f*.45+vec3(pow(max(dot(reflect(-L,n),vec3(0,0,1)),0.),30.))*.3+vC.rgb*rim*.7+vec3(.3,.2,.6)*rim*.35;col=mix(col,vC.rgb*(1.05+.15*sin(uTime*5.)),vC.a);col+=flash*vec3(.42,.36,.28);col=mix(col,vec3(1.,.1,.15),warn*(.3+.3*sin(uTime*14.)));gl_FragColor=vec4(col,1.);}`});
+const meshMat=u=>new THREE.ShaderMaterial({uniforms:u,vertexShader:`attribute vec4 tint;varying vec3 vN;varying vec4 vC;void main(){vC=tint;vN=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`uniform float flash,warn,uTime;varying vec3 vN;varying vec4 vC;void main(){vec3 n=normalize(vN);vec3 L=normalize(vec3(-.45,.6,.65));float d=max(dot(n,L),0.),f=max(dot(n,normalize(vec3(.8,-.2,.3))),0.),rim=pow(1.-max(n.z,0.),2.5);vec3 col=vC.rgb*(.34+d*.85)+vC.rgb*vec3(.35,.45,1.)*f*.45+vec3(pow(max(dot(reflect(-L,n),vec3(0,0,1)),0.),30.))*.3+vC.rgb*rim*.7+vec3(.3,.2,.6)*rim*.35;col=mix(col,vC.rgb*(1.05+.15*sin(uTime*5.)),vC.a);col+=flash*vec3(.16,.14,.11);col=mix(col,vec3(1.,.1,.15),warn*(.3+.3*sin(uTime*14.)));gl_FragColor=vec4(col,1.);}`});
 const planets=[];
 for(let i=0;i<MAXP;i++){
 const g=new THREE.Group();
@@ -297,7 +297,7 @@ planets.push({g,rock,body,halo,ring,u,hu,on:false,t:0,x:0,y:0,vx:0,vy:0,r:1,age:
 const waves=[];
 for(let i=0;i<16;i++){const u={col:{value:new THREE.Color()},t:{value:0}};const m=new THREE.Mesh(quad,addMat(waveFS,u));m.visible=false;m.renderOrder=3;scene.add(m);waves.push({m,u,life:0,dur:1,size:1});}
 let waveI=0;
-function wave(x,y,size,color,dur){const w=waves[waveI++%16];w.life=0;w.dur=dur;w.size=size;w.u.col.value.setHex(color);w.m.position.set(x,y,1.2);w.m.visible=true;}
+function wave(x,y,size,color,dur){const w=waves[waveI++%16];w.life=0;w.dur=dur;w.size=size;w.u.col.value.setHex(color).multiplyScalar(.5);w.m.position.set(x,y,1.2);w.m.visible=true;}
 const dotC=document.createElement('canvas');dotC.width=dotC.height=64;
 {const c=dotC.getContext('2d'),gr=c.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'#fff');gr.addColorStop(.25,'#ffffffdd');gr.addColorStop(1,'#ffffff00');c.fillStyle=gr;c.fillRect(0,0,64,64);}
 const NPART=1600;
@@ -309,11 +309,10 @@ const tmpC=new THREE.Color();
 function spark(x,y,vx,vy,life,size,color,grav,bright){
 if(np>=NPART*partScale)return;
 const o=np++*11;tmpC.setHex(color);
-P[o]=x;P[o+1]=y;P[o+2]=vx;P[o+3]=vy;P[o+4]=life;P[o+5]=life;P[o+6]=size;P[o+7]=tmpC.r*bright;P[o+8]=tmpC.g*bright;P[o+9]=tmpC.b*bright;P[o+10]=grav;
+P[o]=x;P[o+1]=y;P[o+2]=vx;P[o+3]=vy;P[o+4]=life;P[o+5]=life;P[o+6]=size;bright*=.7;P[o+7]=tmpC.r*bright;P[o+8]=tmpC.g*bright;P[o+9]=tmpC.b*bright;P[o+10]=grav;
 }
 function burst(x,y,n,color,speed,size,grav){
-n=Math.round(n*partScale);
-for(let i=0;i<n;i++){const a=Math.random()*TAU,v=speed*(.25+Math.random());spark(x+Math.cos(a)*.2,y+Math.sin(a)*.2,Math.cos(a)*v,Math.sin(a)*v,.45+Math.random()*.8,size*(.5+Math.random()),Math.random()<.2?0xffffff:color,grav,.85);}
+n=Math.round(n*partScale*.45); for(let i=0;i<n;i++){const a=Math.random()*TAU,v=speed*(.25+Math.random());spark(x+Math.cos(a)*.2,y+Math.sin(a)*.2,Math.cos(a)*v,Math.sin(a)*v,.45+Math.random()*.8,size*(.5+Math.random()),Math.random()<.2?0xffffff:color,grav,.85);}
 }
 function updateParticles(dt){
 const M=pm.instanceMatrix.array,C=pm.instanceColor.array;
@@ -350,17 +349,17 @@ const bg=new THREE.Mesh(quad,new THREE.ShaderMaterial({depthTest:false,depthWrit
 float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5453);}
 void main(){vec2 q=vec2((v.x-.5)*asp,v.y-.5);vec2 uv=q*.7+.5+vec2(sin(t*.03)*.08,t*.006);vec3 c=texture2D(tex,uv+.012*vec2(sin(q.y*5.+t*.3),cos(q.x*5.+t*.25))).rgb;
 for(int i=0;i<2;i++){float s=i==0?28.:55.;vec2 g=q*s+vec2(0.,t*(i==0?.35:.15));vec2 id=floor(g);float r=h(id);if(r>.9){vec2 o=fract(g)-.5-(vec2(h(id+1.),h(id+2.))-.5)*.6;c+=vec3(.7,.8,1.)*smoothstep(.12,0.,length(o))*(.5+.5*sin(t*2.+r*60.))*(i==0?1.:.6);}}
-c+=fever*vec3(.22,.04,.18)*(.6+.4*sin(t*8.-length(q)*14.));gl_FragColor=vec4(c,1.);}`}));
+c+=fever*vec3(.09,.02,.08);gl_FragColor=vec4(c,1.);}`}));
 bg.frustumCulled=false;bg.renderOrder=-10;scene.add(bg);
 const rtOpt={type:THREE.HalfFloatType,depthBuffer:false};
 const sceneRT=new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType,samples:4});
 const mk=()=>new THREE.WebGLRenderTarget(4,4,rtOpt);
 let trA=mk(),trB=mk();
 const q1=mk(),q2=mk(),e1=mk(),e2=mk();
-const brightM=sm(`uniform sampler2D tex,prev;uniform float decay;varying vec2 v;void main(){vec3 c=texture2D(tex,v).rgb;float l=max(c.r,max(c.g,c.b));vec3 b=c*smoothstep(.68,1.25,l);gl_FragColor=vec4(max(min(b,vec3(1.45)),texture2D(prev,v).rgb*decay-.004),1.);}`,{tex:{value:null},prev:{value:null},decay:{value:.8}});
+const brightM=sm(`uniform sampler2D tex,prev;uniform float decay;varying vec2 v;void main(){vec3 c=texture2D(tex,v).rgb;float l=max(c.r,max(c.g,c.b));vec3 b=c*smoothstep(.82,1.45,l);gl_FragColor=vec4(max(min(b,vec3(1.)),texture2D(prev,v).rgb*decay-.004),1.);}`,{tex:{value:null},prev:{value:null},decay:{value:.8}});
 const blurM=sm(`uniform sampler2D tex;uniform vec2 d;varying vec2 v;void main(){vec3 c=texture2D(tex,v).rgb*.227;c+=(texture2D(tex,v+d*1.385).rgb+texture2D(tex,v-d*1.385).rgb)*.316;c+=(texture2D(tex,v+d*3.23).rgb+texture2D(tex,v-d*3.23).rgb)*.0703;gl_FragColor=vec4(c,1.);}`,{tex:{value:null},d:{value:new THREE.Vector2()}});
 const compM=sm(`uniform sampler2D tex,tr,b1,b2;uniform float bloom,flash,ab,asp;uniform vec3 fc;uniform vec4 rp[3];varying vec2 v;
-void main(){vec2 u=v;for(int i=0;i<3;i++){vec2 d=v-rp[i].xy;d.x*=asp;float l=length(d);float w=exp(-pow((l-rp[i].z)*16.,2.))*rp[i].w;u-=d/max(l,.001)*w;}vec2 o=(u-.5)*ab;vec3 c=vec3(texture2D(tex,u+o).r,texture2D(tex,u).g,texture2D(tex,u-o).b);c+=(texture2D(b1,u).rgb*.55+texture2D(b2,u).rgb*.65+texture2D(tr,u).rgb*.1)*bloom;vec3 over=max(c-.8,0.);c=min(c,.8)+.2*(1.-exp(-over*3.));c+=fc*flash;vec2 q=v-.5;c*=1.-dot(q,q)*.55;gl_FragColor=vec4(c,1.);}`,{tex:{value:sceneRT.texture},tr:{value:null},b1:{value:q1.texture},b2:{value:e1.texture},bloom:{value:1},flash:{value:0},ab:{value:0},fc:{value:new THREE.Color(1,.85,.7)},asp:{value:1},rp:{value:[new THREE.Vector4(),new THREE.Vector4(),new THREE.Vector4()]}});
+void main(){vec2 u=v;for(int i=0;i<3;i++){vec2 d=v-rp[i].xy;d.x*=asp;float l=length(d);float w=exp(-pow((l-rp[i].z)*16.,2.))*rp[i].w;u-=d/max(l,.001)*w;}vec2 o=(u-.5)*ab;vec3 c=vec3(texture2D(tex,u+o).r,texture2D(tex,u).g,texture2D(tex,u-o).b);c+=(texture2D(b1,u).rgb*.55+texture2D(b2,u).rgb*.65+texture2D(tr,u).rgb*.1)*bloom*.42;vec3 over=max(c-.8,0.);c=min(c,.8)+.2*(1.-exp(-over*3.));c+=fc*flash;vec2 q=v-.5;c*=1.-dot(q,q)*.55;gl_FragColor=vec4(c,1.);}`,{tex:{value:sceneRT.texture},tr:{value:null},b1:{value:q1.texture},b2:{value:e1.texture},bloom:{value:1},flash:{value:0},ab:{value:0},fc:{value:new THREE.Color(1,.85,.7)},asp:{value:1},rp:{value:[new THREE.Vector4(),new THREE.Vector4(),new THREE.Vector4()]}});
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const set={sound:true,bloom:true,shake:!calm,flash:!calm,faces:true,vib:true,bgm:.8,sfx:1,q:0};
 let store={slots:[null,null,null],set};
@@ -1257,9 +1256,9 @@ if(demo!=='shot'){hud();goalHud();}
 function render(dt){
 feverV+=((fever>0?1:0)-feverV)*Math.min(1,dt*5);uFever.value=feverV;
 shakeAmp*=Math.exp(-dt*6);punch*=Math.exp(-dt*5);flashV*=Math.exp(-dt*6);
-const sh=set.shake?shakeAmp:0;
+const sh=set.shake?shakeAmp*.45:0;
 const ox=(Math.random()-.5)*sh,oy=(Math.random()-.5)*sh;
-camera.position.set(ox,MIDY+oy,camD);camera.zoom=1+(set.shake?punch:0);camera.updateProjectionMatrix();
+camera.position.set(ox,MIDY+oy,camD);camera.zoom=1+(set.shake?punch*.4:0);camera.updateProjectionMatrix();
 camera.rotation.set(0,0,set.shake?ox*.025:0);
 const playing=mode!=='title'&&mode!=='slots';
 wall.visible=dline.visible=playing;
@@ -1285,8 +1284,8 @@ compM.uniforms.tr.value=trA.texture;
 }
 compM.uniforms.bloom.value=bloomOn?1:0;
 if(!bloomOn)compM.uniforms.tr.value=sceneRT.texture;
-compM.uniforms.flash.value=set.flash?flashV*.5:0;
-compM.uniforms.ab.value=set.flash?Math.min(.008,shakeAmp*.012):0;
+compM.uniforms.flash.value=set.flash?flashV*.12:0;
+compM.uniforms.ab.value=0;
 pass(compM,null);
 if(bloomOn){const s=trA;trA=trB;trB=s;}
 for(let i=0;i<10;i++){
@@ -1342,13 +1341,13 @@ for(let i=0;i<l.length;i++){const m=l[i];if(m.k!==k||m.done)continue;m.p=PEAK[k]
 }
 const mLabel=m=>MISSIONS.find(a=>a[0]===m.k)[1]+' '+m.g.toLocaleString();
 const CONF=[0xff5da2,0xffd24a,0x4df3ff,0x8cff6a,0xb45bff,0xffffff];
-function confetti(n){n=Math.round(n*partScale);for(let i=0;i<n;i++)spark((Math.random()-.5)*HW*2.4,DROPY+Math.random()*1.5,(Math.random()-.5)*7,Math.random()*5,1.4+Math.random(),.1+Math.random()*.08,CONF[i%6],7,1);}
+function confetti(n){n=Math.round(n*partScale*.35);for(let i=0;i<n;i++)spark((Math.random()-.5)*HW*2.4,DROPY+Math.random()*1.5,(Math.random()-.5)*7,Math.random()*5,1.4+Math.random(),.1+Math.random()*.08,CONF[i%6],7,1);}
 function bolt(x1,y1,x2,y2,color){
 const n=Math.round(22*partScale),dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l;let off=0;
 for(let i=0;i<=n;i++){const f=i/n;off=off*.6+(Math.random()-.5)*.5;const k=off*Math.sin(f*Math.PI);spark(x1+dx*f+nx*k,y1+dy*f+ny*k,0,0,.12+Math.random()*.12,.11,i%3?color:0xffffff,0,1.7);}
 }
 const rays=[];
-const rayFS=`uniform vec3 col;uniform float t,uTime;varying vec2 vU;void main(){float d=length(vU);if(d>1.)discard;float a=atan(vU.y,vU.x);float r=pow(.5+.5*sin(a*11.+uTime*2.),6.)+pow(.5+.5*sin(a*7.-uTime*3.),10.);float f=(1.-d)*(1.-d)*(1.-t)*smoothstep(0.,.12,t);gl_FragColor=vec4(col*r*f*.9,1.);}`;
+const rayFS=`uniform vec3 col;uniform float t,uTime;varying vec2 vU;void main(){float d=length(vU);if(d>1.)discard;float a=atan(vU.y,vU.x);float r=pow(.5+.5*sin(a*11.+uTime*2.),6.)+pow(.5+.5*sin(a*7.-uTime*3.),10.);float f=(1.-d)*(1.-d)*(1.-t)*smoothstep(0.,.12,t);gl_FragColor=vec4(col*r*f*.3,1.);}`;
 for(let i=0;i<3;i++){const u={col:{value:new THREE.Color()},t:{value:0},uTime};const m=new THREE.Mesh(quad,addMat(rayFS,u));m.visible=false;m.position.z=-1.5;scene.add(m);rays.push({m,u,life:0,dur:1,size:1});}
 let rayI=0;
 function beam(x,y,size,color,dur){const r=rays[rayI++%3];r.life=0;r.dur=dur;r.size=size;r.u.col.value.setHex(color);r.m.position.x=x;r.m.position.y=y;r.m.scale.set(size,size,1);r.m.visible=true;}
@@ -1360,7 +1359,7 @@ const ripples=compM.uniforms.rp.value;
 let ripI=0;
 function ripple(x,y,power){
 if(!set.shake)return;const v=ripples[ripI++%3];
-v.set((cxs+x*unit)/vw,1-(cys-(y-MIDY)*unit)/vh,0,power);
+v.set((cxs+x*unit)/vw,1-(cys-(y-MIDY)*unit)/vh,0,power*.4);
 }
 const WORDS=[[10,'🌌 우주급'],[8,'⚡ 폭주'],[6,'🔥 대연쇄'],[4,'✨ 연쇄'],[3,'👍 좋아요']];
 const seen=new Uint8Array(10);
