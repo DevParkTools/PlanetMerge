@@ -64,10 +64,9 @@ if(demo!=='shot'){hud();goalHud();}
 function render(dt){
 feverV+=((fever>0?1:0)-feverV)*Math.min(1,dt*5);uFever.value=feverV;
 shakeAmp*=Math.exp(-dt*6);punch*=Math.exp(-dt*5);flashV*=Math.exp(-dt*6);
-const sh=set.shake?shakeAmp*.45:0;
+const sh=set.shake?shakeAmp*.2:0;
 const ox=(Math.random()-.5)*sh,oy=(Math.random()-.5)*sh;
-camera.position.set(ox,MIDY+oy,camD);camera.zoom=1+(set.shake?punch*.4:0);camera.updateProjectionMatrix();
-camera.rotation.set(0,0,set.shake?ox*.025:0);
+camera.position.set(ox,MIDY+oy,camD);camera.zoom=1+(set.shake?punch*.15:0);camera.updateProjectionMatrix();
 const playing=mode!=='title'&&mode!=='slots';
 wall.visible=dline.visible=playing;
 guide.visible=playing&&!ended&&!demo&&!capMode;
@@ -79,7 +78,7 @@ styleKind(pu,null,curK,cur);
 }else preview.visible=false;
 lineU.warn.value=warnAmt;wallMat.uniforms.hw.value=WW;bossRender(dt);
 if(dt>0)dropLines();
-gfx.blur=set.flash?Math.min(.5,flashV*.8):0;gfx.flare=set.flash?Math.min(.8,flashV*1.4):0;if(gfx.flare>.01)gfx.sun(0,LINE,0);
+gfx.flare=set.flash?Math.min(.8,flashV*1.4):0;if(gfx.flare>.01)gfx.sun(0,LINE,0);
 gfx.before(sceneRT);renderer.setRenderTarget(sceneRT);renderer.render(scene,camera);gfx.after(sceneRT);
 const bloomOn=set.bloom;
 if(bloomOn){
