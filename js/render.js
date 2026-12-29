@@ -16,3 +16,13 @@ const brightM=sm(`uniform sampler2D tex,prev;uniform float decay;varying vec2 v;
 const blurM=sm(`uniform sampler2D tex;uniform vec2 d;varying vec2 v;void main(){vec3 c=texture2D(tex,v).rgb*.227;c+=(texture2D(tex,v+d*1.385).rgb+texture2D(tex,v-d*1.385).rgb)*.316;c+=(texture2D(tex,v+d*3.23).rgb+texture2D(tex,v-d*3.23).rgb)*.0703;gl_FragColor=vec4(c,1.);}`,{tex:{value:null},d:{value:new THREE.Vector2()}});
 const compM=sm(`uniform sampler2D tex,tr,b1,b2;uniform float bloom,flash,ab,asp;uniform vec3 fc;uniform vec4 rp[3];varying vec2 v;
 void main(){vec2 u=v;for(int i=0;i<3;i++){vec2 d=v-rp[i].xy;d.x*=asp;float l=length(d);float w=exp(-pow((l-rp[i].z)*16.,2.))*rp[i].w;u-=d/max(l,.001)*w;}vec2 o=(u-.5)*ab;vec3 c=vec3(texture2D(tex,u+o).r,texture2D(tex,u).g,texture2D(tex,u-o).b);c+=(texture2D(b1,u).rgb*.55+texture2D(b2,u).rgb*.65+texture2D(tr,u).rgb*.1)*bloom*.04;c+=fc*flash;vec2 q=v-.5;c*=1.-dot(q,q)*.16;gl_FragColor=vec4(c,1.);}`,{tex:{value:sceneRT.texture},tr:{value:null},b1:{value:q1.texture},b2:{value:e1.texture},bloom:{value:1},flash:{value:0},ab:{value:0},fc:{value:new THREE.Color(1,.85,.7)},asp:{value:1},rp:{value:[new THREE.Vector4(0,0,0,0),new THREE.Vector4(0,0,0,0),new THREE.Vector4(0,0,0,0)]}});
+const gfx=GX.attach({renderer,camera,comp:compM,src:'tex',uv:'v',ao:.7,aoRadius:.55,aoFar:90,aoColor:0x3a1408});
+const fallLine=GX.ribbons({scene,count:MAXP,length:12,width:.3,alpha:.55,step:.14,order:-2}),dropC=new THREE.Color();
+function dropLines(){
+for(let i=0;i<MAXP;i++){
+const p=planets[i];
+if(!p.on){fallLine.clear(i);continue;}
+if(mode==='play'&&p.vx*p.vx+p.vy*p.vy>30){dropC.setHex(HALO[p.t]);fallLine.color(i,dropC.r,dropC.g,dropC.b);fallLine.size(i,p.r*.7);fallLine.push(i,p.x,p.y,-.15);}else fallLine.fade(i);
+}
+fallLine.flush(camera);
+}

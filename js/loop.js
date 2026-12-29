@@ -78,7 +78,9 @@ preview.visible=true;preview.position.set(x,DROPY+Math.sin(uTime.value*4)*.06,0)
 styleKind(pu,null,curK,cur);
 }else preview.visible=false;
 lineU.warn.value=warnAmt;wallMat.uniforms.hw.value=WW;bossRender(dt);
-renderer.setRenderTarget(sceneRT);renderer.render(scene,camera);
+if(dt>0)dropLines();
+gfx.blur=set.flash?Math.min(.5,flashV*.8):0;gfx.flare=set.flash?Math.min(.8,flashV*1.4):0;if(gfx.flare>.01)gfx.sun(0,LINE,0);
+gfx.before(sceneRT);renderer.setRenderTarget(sceneRT);renderer.render(scene,camera);gfx.after(sceneRT);
 const bloomOn=set.bloom;
 if(bloomOn){
 brightM.uniforms.tex.value=sceneRT.texture;brightM.uniforms.prev.value=trB.texture;brightM.uniforms.decay.value=quality>1?0:(dt>0?Math.pow(.8,dt*60):.8);
