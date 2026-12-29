@@ -174,3 +174,5 @@ h2{font-weight:900;color:var(--red);font-size:28px}
 #days .now{border-color:var(--red);box-shadow:none;background:var(--yel)}.sld input{accent-color:var(--red)}
 html:not(.can-rotate) [data-rotate]{display:none}
 #title [data-rotate]{white-space:nowrap;padding-left:6px;padding-right:6px}
+@media(orientation:landscape) and (max-height:350px){#base p{display:none}#title h1 b{font-size:min(15vw,24vh)}#title h1 span{font-size:min(7vw,11vh)}#fly{padding:4px 10px}#base{padding:6px 20px 8px;gap:7px}#base button{min-height:44px;padding-top:6px;padding-bottom:6px}}
+#pBack{min-height:44px}

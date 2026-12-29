@@ -30,7 +30,7 @@ for(const f of fitBoxes){fitWatch.observe(f.box,{subtree:true,childList:true,cha
 addEventListener('resize',queueFit);
 if(window.visualViewport)visualViewport.addEventListener('resize',queueFit);
 queueFit();
-function show(id){for(const s of ['title','slots','settings','insta','page'])$(s).classList.toggle('hide',s!==id);}
+function show(id){for(const s of ['title','slots','insta','page'])$(s).classList.toggle('hide',s!==id);}
 function toTitle(){
 saveRun();demo=null;setCapture(0);mode='title';resetState();setWidth(HW);boss.visible=false;$('result').classList.add('hide');show('title');$('hud').classList.add('hide');
 titleT=-1;for(let i=0;i<3;i++)addPlanet(i?0:1,0,0);for(let i=0;i<6;i++)addPlanet([8,6,9,7,5,3][i],0,0);

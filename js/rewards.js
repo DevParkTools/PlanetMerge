@@ -28,7 +28,7 @@ let step=0;const reel=$('reel'),all=ITEMS.map(a=>a[1]).concat('🪙');
 const spin=()=>{if(box.classList.contains('hide'))return;if(step<16){reel.textContent=all[step%all.length];step++;tone(500+step*40,700+step*40,.05,'square',.05);setTimeout(spin,40+step*step*.7);}else{reel.textContent=icon;$('chestPrize').textContent=(roll<.03?'🎉 1등 당첨! ':'')+(k==='dust'?'포인트 +'+n:itemOf(k)[2]+' +'+n);box.classList.add('open');$('chestOk').classList.remove('hide');tone(1046,2093,.5,'triangle',.25);vibr(60);}};
 $('chestPrize').textContent=' ';spin();
 }
-function closeChest(){$('chest').classList.add('hide');paused=!$('settings').classList.contains('hide')||!$('insta').classList.contains('hide');}
+function closeChest(){$('chest').classList.add('hide');paused=DPSettings.isOpen||!$('insta').classList.contains('hide');}
 function loginCheck(){
 const x=ext(),d=today();if(x.login===d||demo)return;
 const y=new Date();y.setDate(y.getDate()-1);

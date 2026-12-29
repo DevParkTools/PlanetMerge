@@ -6,13 +6,13 @@
 <meta name="theme-color" content="#ffe11a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>1+1 장바구니</title>
-<script src="js/rotate.js"></script>
+<script src="js/rotate.js?v=1229q"></script>
 <meta name="description" content="같은 식재료 두 개를 부딪치면 더 큰 식재료 하나가 되는 3D 장보기 게임">
 <meta property="og:title" content="1+1 장바구니">
 <meta property="og:description" content="방울토마토 하나 사러 갔다가 수박을 들고 나왔습니다">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🛒%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/versus.css">
+<link rel="stylesheet" href="css/style.css?v=1229q">
+<link rel="stylesheet" href="css/versus.css?v=1229q">
 </head>
 <body>
 <canvas id="gl"></canvas>
@@ -48,20 +48,6 @@
 </div></div>
 <div id="toast"></div>
 <div id="page" class="screen dim hide"><div class="inner"><h2 id="pTitle"></h2><div id="pDust"></div><div id="pBody"></div><button id="pBack">↩</button></div></div>
-<div id="settings" class="screen dim hide"><div class="inner"><h2>⚙️</h2>
-<button class="tog" data-k="sound"><span>🔊 소리</span><span></span></button>
-<button class="tog" data-k="bloom"><span>✨ 조명</span><span></span></button>
-<button class="tog" data-k="shake"><span>📳 흔들림</span><span></span></button>
-<button class="tog" data-k="flash"><span>⚡ 번쩍임</span><span></span></button>
-<button class="tog" data-k="faces"><span>👀 식재료 표정</span><span></span></button>
-<button class="tog" data-k="vib"><span>📱 진동</span><span></span></button>
-<label class="sld">🎵<input id="bgm" type="range" min="0" max="100"></label>
-<label class="sld">🔔<input id="sfx" type="range" min="0" max="100"></label>
-<button class="tog" id="qBtn"><span>🖥️ 화질</span><span></span></button>
-<div class="row"><button data-rotate>🔄 화면 회전</button></div>
-<div class="row"><button id="expBtn">💾 백업</button><button id="impBtn">📥 복원</button></div>
-<div class="row"><button id="setClose">✔</button><button id="setHome">🏠</button></div>
-</div></div>
 <div id="insta" class="screen dim hide"><div class="inner"><h2>🎬 인스타</h2>
 <div class="row"><button id="mSquare">⬛ 1:1</button><button id="mStory">📱 9:16</button></div>
 <div class="row"><button id="mAuto">🤖 자동 플레이</button><button id="mReel">🔥 릴스</button></div>
@@ -74,34 +60,38 @@
 <div id="chest" class="modal hide"><div class="inner"><h2 id="chestTitle"></h2><div id="reel">🎁</div><div id="chestPrize"></div><button class="big hide" id="chestOk">받기</button></div></div>
 <div id="login" class="modal hide"><div class="inner"><h2>📅 출석 선물</h2><div id="streak"></div><div id="days"></div><button class="big" id="loginOk">받기</button></div></div>
 <div id="exitCap" class="hide"><button id="capNext">📷</button><button id="capReel">🔥</button><button id="capAuto">🤖</button></div>
-<script src="js/multi.js"></script>
-<script type="module" src="js/three-global.js"></script>
-<script defer src="js/core.js"></script>
-<script defer src="js/shaders.js"></script>
-<script defer src="js/models.js"></script>
-<script defer src="js/effects.js"></script>
-<script defer src="js/board.js"></script>
-<script defer src="js/render.js"></script>
-<script defer src="js/audio.js"></script>
-<script defer src="js/state.js"></script>
-<script defer src="js/layout.js"></script>
-<script defer src="js/hud.js"></script>
-<script defer src="js/game.js"></script>
-<script defer src="js/share.js"></script>
-<script defer src="js/screens.js"></script>
-<script defer src="js/content.js"></script>
-<script defer src="js/stage.js"></script>
-<script defer src="js/boss.js"></script>
-<script defer src="js/menu.js"></script>
-<script defer src="js/demo.js"></script>
-<script defer src="js/input.js"></script>
-<script defer src="js/loop.js"></script>
-<script defer src="js/meta.js"></script>
-<script defer src="js/rewards.js"></script>
-<script defer src="js/hooks.js"></script>
-<script defer src="js/rotate-button.js"></script>
-<script defer src="js/versus-common.js"></script>
-<script defer src="js/versus.js"></script>
-<script defer src="js/main.js"></script>
+<script src="js/multi.js?v=1229q"></script>
+<script src="js/settings.js?v=1229q"></script>
+<script type="module" src="js/three-global.js?v=1229q"></script>
+<script defer src="js/quality.js?v=1229q"></script>
+<script defer src="js/controls.js?v=1229q"></script>
+<script defer src="js/core.js?v=1229q"></script>
+<script defer src="js/shaders.js?v=1229q"></script>
+<script defer src="js/models.js?v=1229q"></script>
+<script defer src="js/effects.js?v=1229q"></script>
+<script defer src="js/board.js?v=1229q"></script>
+<script defer src="js/render.js?v=1229q"></script>
+<script defer src="js/audio.js?v=1229q"></script>
+<script defer src="js/state.js?v=1229q"></script>
+<script defer src="js/layout.js?v=1229q"></script>
+<script defer src="js/hud.js?v=1229q"></script>
+<script defer src="js/game.js?v=1229q"></script>
+<script defer src="js/share.js?v=1229q"></script>
+<script defer src="js/screens.js?v=1229q"></script>
+<script defer src="js/content.js?v=1229q"></script>
+<script defer src="js/stage.js?v=1229q"></script>
+<script defer src="js/boss.js?v=1229q"></script>
+<script defer src="js/menu.js?v=1229q"></script>
+<script defer src="js/demo.js?v=1229q"></script>
+<script defer src="js/input.js?v=1229q"></script>
+<script defer src="js/loop.js?v=1229q"></script>
+<script defer src="js/meta.js?v=1229q"></script>
+<script defer src="js/rewards.js?v=1229q"></script>
+<script defer src="js/hooks.js?v=1229q"></script>
+<script defer src="js/options.js?v=1229q"></script>
+<script defer src="js/rotate-button.js?v=1229q"></script>
+<script defer src="js/versus-common.js?v=1229q"></script>
+<script defer src="js/versus.js?v=1229q"></script>
+<script defer src="js/main.js?v=1229q"></script>
 </body>
 </html>

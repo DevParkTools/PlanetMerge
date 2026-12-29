@@ -74,4 +74,3 @@ const _tone=tone;tone=function(f,f2,d,type,vol,when){const v=vol*(when?set.bgm:s
 const _noise=noise;noise=function(f,d,vol){if(vol*set.sfx>.0005)_noise(f,d,vol*set.sfx);};
 $('chestOk').onclick=closeChest;
 $('loginOk').onclick=()=>{$('login').classList.add('hide');confetti(100);tone(784,1568,.4,'triangle',.2);$('pDust').textContent='🪙 '+meta.dust.toLocaleString();};
-for(const id of ['bgm','sfx']){const e=$(id);e.value=set[id]*100;e.oninput=()=>{set[id]=e.value/100;persist();};e.onchange=()=>{audioInit();tone(660,880,.15,'triangle',.2);};}

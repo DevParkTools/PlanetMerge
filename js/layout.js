@@ -22,10 +22,10 @@ camera.setViewOffset(vw,vh,vw/2-cxs,vh/2-cys,vw,vh);
 resizeGL();layoutHud(st,sr,sb,sl);
 }
 function resizeGL(){
-const dpr=capMode?1:Math.min(devicePixelRatio||1,2)*[1,.8,.67,.55][quality];
+const dpr=capMode?1:GFX.ratio(vw,vh);
 rw=Math.max(2,Math.round(vw*dpr));rh=Math.max(2,Math.round(vh*dpr));
 renderer.setPixelRatio(1);renderer.setSize(rw,rh,false);
-const samples=quality===0?4:0;
+const samples=[4,4,2,0][quality];
 if(sceneRT.samples!==samples){sceneRT.samples=samples;sceneRT.dispose();}
 sceneRT.setSize(rw,rh);trA.setSize(rw>>1,rh>>1);trB.setSize(rw>>1,rh>>1);
 q1.setSize(Math.max(1,rw>>2),Math.max(1,rh>>2));q2.setSize(q1.width,q1.height);

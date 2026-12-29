@@ -105,13 +105,7 @@ q.e.style.transform=`translate(${cxs+q.x*unit}px,${cys-(q.y-MIDY+q.t*1.2)*unit}p
 const pu={cA:{value:new THREE.Color()},cB:{value:new THREE.Color()},cC:{value:new THREE.Color()},cH:{value:new THREE.Color()},type:{value:0},uTime,rot:{value:0},seed:{value:5},flash:{value:0},warn:{value:0},ice:{value:0},face:{value:0},blink:{value:0},look:{value:new THREE.Vector2()},useTex:{value:1},tier:{value:0},gold:{value:0},sk:{value:SKV}};
 const preview=new THREE.Mesh(FOOD[0],new THREE.ShaderMaterial({vertexShader:planetVS,fragmentShader:planetFS,uniforms:pu}));OWN.set(pu,preview);
 preview.visible=false;scene.add(preview);
-function adapt(raw){
-if(raw>.2||capMode||document.hidden)return;
-ftSum+=raw;ftN++;
-if(ftN<90)return;
-const avg=ftSum/ftN;ftSum=0;ftN=0;
-if(avg>.0195&&quality<3){quality++;partScale=[1,.75,.55,.4][quality];resizeGL();}
-}
+function adapt(raw){if(!capMode)GFX.tick(raw);}
 let last=performance.now(),manual=false;
 function frame(now){
 requestAnimationFrame(frame);

@@ -24,6 +24,6 @@ c.fillStyle='#fdf0d480';c.fillRect(0,0,1024,1024);}
 const bgTex=new THREE.CanvasTexture(bgC);bgTex.wrapS=bgTex.wrapT=THREE.MirroredRepeatWrapping;
 const bgFS=`uniform float seed;uniform vec3 tint;uniform sampler2D img;varying vec2 vU;
 void main(){vec2 uv=vU*.5+.5+vec2(seed*.137,0.);gl_FragColor=vec4(texture2D(img,uv).rgb*mix(vec3(1.),tint,.22),1.);}`;
-const bgRT=new THREE.WebGLRenderTarget(1024,1024,{depthBuffer:false});
+const bgRT=new THREE.WebGLRenderTarget(2048,2048,{depthBuffer:false});
 bgRT.texture.wrapS=bgRT.texture.wrapT=THREE.MirroredRepeatWrapping;
 const fsCam=new THREE.OrthographicCamera(-1,1,1,-1,0,1),fsScene=new THREE.Scene(),fsMesh=new THREE.Mesh(quad);fsMesh.frustumCulled=false;fsScene.add(fsMesh);
