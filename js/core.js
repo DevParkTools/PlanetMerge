@@ -1,0 +1,17 @@
+'use strict';
+const MP={on:false,hold:false,match:null};
+THREE.ColorManagement.enabled=false;
+const $=id=>document.getElementById(id);
+let WW=4;
+const TAU=Math.PI*2,HW=4,LINE=10.2,DROPY=11.3,G=22,MAXP=90,TOP=9;
+const RAD=[.34,.45,.57,.72,.88,1.05,1.24,1.45,1.68,1.98];
+const NAMES=['방울토마토','달걀','귤','양파','주먹밥','참외','양배추','피자','늙은호박','수박'];
+const PAL=[[0x8d8a99,0x4a4658,0xd9d4ea,0],[0xbfe9ff,0x5d8fd6,0xffffff,0],[0xd9653b,0x7a2a1e,0xffb27a,0],[0x2a0d14,0x641a18,0xff8a1f,1],[0xf3d9a0,0xc98a4b,0xfff3cf,3],[0x1668d6,0x2fae66,0xffffff,2],[0x6a4dff,0x25e0e8,0xe9dcff,3],[0xe8b96a,0x9a6a3c,0xfff0c4,3],[0xd98c6c,0x7b3f5e,0xffe1c9,3],[0xff6a00,0xffd23a,0xfff8d0,4]];
+const HALO=[0xf0442c,0xf0c090,0xff9420,0xd8924a,0x3a5a44,0xffd028,0x9cd456,0xffb040,0xff8420,0x3aa844];
+const cv=$('gl');
+const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:false,powerPreference:'high-performance'});
+renderer.outputColorSpace=THREE.LinearSRGBColorSpace;
+renderer.autoClear=true;
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(36,1,.1,300);
+const uTime={value:0},uFever={value:0};
