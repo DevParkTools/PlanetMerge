@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#ffe11a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>1+1 장바구니</title>
+<script src="js/rotate.js"></script>
 <meta name="description" content="같은 식재료 두 개를 부딪치면 더 큰 식재료 하나가 되는 3D 장보기 게임">
 <meta property="og:title" content="1+1 장바구니">
 <meta property="og:description" content="방울토마토 하나 사러 갔다가 수박을 들고 나왔습니다">
@@ -34,7 +35,7 @@
 <div id="fly"><small>동네마트 오늘의 특가</small><h1><b>1+1</b><span>장바구니</span></h1></div>
 <div id="base"><p>방울토마토 하나 사러 갔다가 수박을 들고 나왔다</p><button class="big" id="startBtn">장보기 시작</button>
 <button id="bVersus">🛒 1:1 장바구니 대결</button>
-<div class="row"><button id="tSet">⚙️ 설정</button><button id="tInsta">🎬 촬영</button></div></div>
+<div class="row"><button id="tSet">⚙️ 설정</button><button id="tInsta">🎬 촬영</button><button data-rotate>화면 회전</button></div></div>
 </div></div>
 <div id="slots" class="screen dim hide"><div class="inner"><h2>장바구니 고르기</h2><div id="slotList" class="inner"></div><button id="slotBack">↩</button></div></div>
 <div id="result" class="screen dim hide"><div class="inner">
@@ -57,6 +58,7 @@
 <label class="sld">🎵<input id="bgm" type="range" min="0" max="100"></label>
 <label class="sld">🔔<input id="sfx" type="range" min="0" max="100"></label>
 <button class="tog" id="qBtn"><span>🖥️ 화질</span><span></span></button>
+<div class="row"><button data-rotate>🔄 화면 회전</button></div>
 <div class="row"><button id="expBtn">💾 백업</button><button id="impBtn">📥 복원</button></div>
 <div class="row"><button id="setClose">✔</button><button id="setHome">🏠</button></div>
 </div></div>
@@ -97,6 +99,7 @@
 <script defer src="js/meta.js"></script>
 <script defer src="js/rewards.js"></script>
 <script defer src="js/hooks.js"></script>
+<script defer src="js/rotate-button.js"></script>
 <script defer src="js/versus-common.js"></script>
 <script defer src="js/versus.js"></script>
 <script defer src="js/main.js"></script>

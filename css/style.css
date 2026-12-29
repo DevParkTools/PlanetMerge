@@ -172,3 +172,5 @@ h2{font-weight:900;color:var(--red);font-size:28px}
 #card{border-radius:4px;box-shadow:0 0 0 4px #fff}
 #reel{background:#fff;border:5px solid var(--red);border-radius:12px;box-shadow:none}#chest.open #reel{box-shadow:0 0 0 12px #ffffff88}
 #days .now{border-color:var(--red);box-shadow:none;background:var(--yel)}.sld input{accent-color:var(--red)}
+html:not(.can-rotate) [data-rotate]{display:none}
+#title [data-rotate]{white-space:nowrap;padding-left:6px;padding-right:6px}
